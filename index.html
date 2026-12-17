@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jejak Pembangunan Indonesia - IPS Kelas VIII</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --green-light: #dcfce7;
+      --blue: #0284c7;
+      --blue-dark: #0369a1;
+      --blue-light: #e0f2fe;
+      --orange: #f97316;
+      --orange-dark: #ea580c;
+      --orange-light: #ffedd5;
+      --bg: #f0fdf4;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 55%, #fff7ed 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+
+    /* Header & Navigasi */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+    .topbar {
+      max-width: 1200px; margin: 0 auto; padding: 12px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1rem; color: var(--green-dark);
+    }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--green), var(--blue));
+      color: #fff; display: grid; place-items: center; font-size: 1.25rem;
+    }
+    .student-badge {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 0.85rem; color: var(--muted);
+    }
+    .badge {
+      background: var(--blue-light); color: var(--blue-dark);
+      padding: 4px 12px; border-radius: 999px; font-weight: 600; font-size: 0.82rem;
+    }
+    .btn-audio {
+      border: none; cursor: pointer; padding: 7px 14px; border-radius: 999px;
+      background: var(--orange-light); color: var(--orange-dark);
+      font-weight: 600; font-size: 0.82rem; transition: 0.2s;
+    }
+    .btn-audio:hover { background: var(--orange); color: #fff; }
+
+    nav {
+      max-width: 1200px; margin: 0 auto; padding: 8px 14px 12px;
+      display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin;
+    }
+    .nav-btn {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 8px 14px; border-radius: 999px; font-family: inherit;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover { border-color: var(--blue); color: var(--blue-dark); transform: translateY(-1px); }
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--green), var(--blue));
+      color: #fff; border-color: transparent; box-shadow: 0 4px 12px rgba(2,132,199,0.25);
+    }
+
+    /* Container & Section */
+    main { max-width: 1200px; margin: 22px auto 60px; padding: 0 18px; }
+    .section { display: none; animation: fadeIn 0.35s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card); border-radius: var(--radius); padding: 24px;
+      box-shadow: var(--shadow); border: 1px solid rgba(226,232,240,0.8);
+      margin-bottom: 20px;
+    }
+    h1 { font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.25; color: var(--green-dark); }
+    h2 { font-size: 1.4rem; color: var(--blue-dark); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    h3 { font-size: 1.1rem; color: var(--green-dark); margin: 14px 0 8px; }
+    p { margin-bottom: 10px; }
+
+    /* Hero / Halaman Pembuka */
+    .hero {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center;
+      background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 50%, #e0f2fe 100%);
+    }
+    .hero-tag {
+      display: inline-block; background: var(--orange-light); color: var(--orange-dark);
+      padding: 5px 14px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; margin-bottom: 12px;
+    }
+    .hero-form {
+      background: #fff; padding: 18px; border-radius: 16px; border: 1px solid var(--border);
+      margin-top: 16px; display: grid; gap: 12px;
+    }
+    label { font-size: 0.88rem; font-weight: 600; color: var(--text); display: block; margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 14px; border-radius: 12px; border: 1.5px solid var(--border);
+      font-family: inherit; font-size: 0.95rem; outline: none; transition: 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-light); }
+
+    .btn {
+      border: none; cursor: pointer; font-family: inherit; font-weight: 700;
+      padding: 12px 22px; border-radius: 12px; font-size: 0.95rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .btn-primary { background: linear-gradient(135deg, var(--orange), #fb923c); color: #fff; box-shadow: 0 6px 16px rgba(249,115,22,0.3); }
+    .btn-green { background: linear-gradient(135deg, var(--green), #22c55e); color: #fff; }
+    .btn-blue { background: linear-gradient(135deg, var(--blue), #38bdf8); color: #fff; }
+    .btn-outline { background: #fff; border: 2px solid var(--blue); color: var(--blue-dark); }
+    .btn-sm { padding: 8px 14px; font-size: 0.85rem; }
+
+    /* Grid Layouts */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+    .info-box {
+      padding: 16px; border-radius: 14px; background: #f8fafc; border-left: 5px solid var(--blue);
+    }
+    .info-box.green { background: var(--green-light); border-left-color: var(--green); }
+    .info-box.orange { background: var(--orange-light); border-left-color: var(--orange); }
+
+    /* Tabs Materi & Aktivitas */
+    .subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .subtab-btn {
+      border: 1.5px solid var(--border); background: #fff; padding: 8px 14px;
+      border-radius: 10px; font-family: inherit; font-weight: 600; font-size: 0.85rem;
+      cursor: pointer; transition: 0.2s;
+    }
+    .subtab-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .subpanel { display: none; }
+    .subpanel.active { display: block; animation: fadeIn 0.25s ease; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; }
+    th, td { padding: 12px 14px; border: 1px solid var(--border); text-align: left; font-size: 0.9rem; vertical-align: top; }
+    th { background: linear-gradient(135deg, var(--green), var(--blue)); color: #fff; }
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    /* SDGs Cards */
+    .sdg-card {
+      border-radius: 14px; padding: 16px; color: #fff; font-size: 0.88rem;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+    }
+    .sdg-2 { background: #dda63a; }
+    .sdg-6 { background: #26bde2; }
+    .sdg-7 { background: #fcc30b; color: #1e293b; }
+    .sdg-11 { background: #fd9d24; }
+    .sdg-12 { background: #bf8b2e; }
+    .sdg-13 { background: #3f7e44; }
+    .sdg-15 { background: #56c02b; }
+
+    /* Video */
+    .video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .video-frame {
+      position: relative; width: 100%; padding-bottom: 56.25%; border-radius: 14px; overflow: hidden;
+      background: #0f172a; margin-top: 8px;
+    }
+    .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    /* Kuis */
+    .progress-wrap { background: #e2e8f0; border-radius: 999px; height: 12px; overflow: hidden; margin: 12px 0; }
+    .progress-bar {
+      height: 100%; width: 0%; background: linear-gradient(90deg, var(--green), var(--blue), var(--orange));
+      transition: width 0.3s ease;
+    }
+    .option-btn {
+      width: 100%; text-align: left; padding: 13px 16px; margin-bottom: 10px;
+      border-radius: 12px; border: 2px solid var(--border); background: #fff;
+      font-family: inherit; font-size: 0.94rem; cursor: pointer; transition: 0.2s;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-light); }
+    .option-btn.correct { border-color: var(--green); background: var(--green-light); color: var(--green-dark); font-weight: 600; }
+    .option-btn.wrong { border-color: var(--danger); background: var(--danger-light); color: var(--danger); }
+    .feedback-box { padding: 14px; border-radius: 12px; margin-top: 12px; font-size: 0.92rem; display: none; }
+    .feedback-box.show { display: block; }
+
+    /* Aktivitas Matching */
+    .match-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border); margin-bottom: 10px; background: #fff;
+    }
+    .match-item select { width: auto; min-width: 190px; padding: 8px 12px; }
+
+    /* Stat Cards Guru */
+    .stat-card {
+      background: #fff; border-radius: 16px; padding: 18px; border: 1px solid var(--border);
+      text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+    .stat-val { font-size: 1.8rem; font-weight: 800; color: var(--blue-dark); }
+    .stat-label { font-size: 0.84rem; color: var(--muted); }
+
+    ul.clean { padding-left: 20px; margin-bottom: 10px; }
+    ul.clean li { margin-bottom: 6px; }
+
+    .svg-banner { width: 100%; height: auto; border-radius: 16px; box-shadow: var(--shadow); }
+    canvas#scoreChart { width: 100%; max-height: 280px; border: 1px solid var(--border); border-radius: 14px; background: #fff; padding: 10px; }
+
+    @media (max-width: 860px) {
+      .hero, .grid-2, .video-grid { grid-template-columns: 1fr; }
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-icon">🌱</div>
+      <div>
+        <div>Jejak Pembangunan Indonesia</div>
+        <small style="color:var(--muted);font-weight:500;">IPS Kelas VIII SMP • Berkelanjutan</small>
+      </div>
+    </div>
+    <div class="student-badge">
+      <span class="badge" id="badgeNama">Peserta: Belum diisi</span>
+      <span class="badge" id="badgeKelas">Kelas: -</span>
+      <button class="btn-audio" id="btnAudio" onclick="toggleAudio()">🔊 Musik: OFF</button>
+    </div>
+  </div>
+  <nav id="mainNav">
+    <button class="nav-btn active" onclick="showSection('pembuka', this)">🏠 Pembuka</button>
+    <button class="nav-btn" onclick="showSection('petunjuk', this)">📖 Petunjuk</button>
+    <button class="nav-btn" onclick="showSection('tujuan', this)">🎯 Tujuan</button>
+    <button class="nav-btn" onclick="showSection('materi', this)">📚 Materi</button>
+    <button class="nav-btn" onclick="showSection('video', this)">🎬 Video</button>
+    <button class="nav-btn" onclick="showSection('aktivitas', this)">🎮 Aktivitas</button>
+    <button class="nav-btn" onclick="showSection('evaluasi', this)">📝 Evaluasi (20 Soal)</button>
+    <button class="nav-btn" onclick="showSection('refleksi', this)">💡 Refleksi</button>
+    <button class="nav-btn" onclick="showSection('guru', this)">👩‍🏫 Rekap Guru</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- 1. HALAMAN PEMBUKA -->
+  <section id="pembuka" class="section active">
+    <div class="card hero">
+      <div>
+        <span class="hero-tag">MEDIA PEMBELAJARAN INTERAKTIF IPS KELAS VIII</span>
+        <h1>JEJAK PEMBANGUNAN INDONESIA:<br><span style="color:var(--blue);">Dari Orde Lama dan Orde Baru</span><br><span style="color:var(--orange);">Menuju Masa Depan Berkelanjutan</span></h1>
+        <p style="margin-top:12px;color:var(--muted);">
+          Pelajari sejarah pembangunan bangsa, hubungannya dengan perubahan iklim, serta aksi nyata adaptasi, mitigasi bencana, dan pencapaian SDGs di sekitar kita!
+        </p>
+
+        <div class="hero-form">
+          <div>
+            <label for="inputNama">Nama Lengkap Peserta Didik</label>
+            <input type="text" id="inputNama" placeholder="Contoh: Raka Pratama" />
+          </div>
+          <div>
+            <label for="inputKelas">Kelas</label>
+            <select id="inputKelas">
+              <option value="">-- Pilih Kelas --</option>
+              <option value="VIII-A">VIII-A</option>
+              <option value="VIII-B">VIII-B</option>
+              <option value="VIII-C">VIII-C</option>
+              <option value="VIII-D">VIII-D</option>
+              <option value="VIII-E">VIII-E</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="mulaiBelajar()">🚀 MULAI BELAJAR</button>
+        </div>
+      </div>
+
+      <div>
+        <svg class="svg-banner" viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0284c7"/>
+              <stop offset="100%" stop-color="#bae6fd"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="440" fill="url(#sky)"/>
+          <circle cx="500" cy="80" r="46" fill="#fde047" opacity="0.9"/>
+          <!-- Awan -->
+          <g fill="#ffffff" opacity="0.9">
+            <circle cx="120" cy="95" r="26"/><circle cx="150" cy="85" r="32"/><circle cx="185" cy="98" r="24"/>
+            <circle cx="360" cy="110" r="20"/><circle cx="385" cy="100" r="26"/><circle cx="412" cy="112" r="20"/>
+          </g>
+          <!-- Bukit -->
+          <path d="M0 310 Q150 200 320 290 T600 260 L600 440 L0 440 Z" fill="#16a34a"/>
+          <path d="M0 340 Q200 270 420 350 T600 320 L600 440 L0 440 Z" fill="#15803d"/>
+          <!-- Monas / Gedung Sejarah & Kota Hijau -->
+          <rect x="115" y="180" width="22" height="120" fill="#f8fafc"/>
+          <polygon points="105,300 147,300 138,270 114,270" fill="#e2e8f0"/>
+          <circle cx="126" cy="172" r="10" fill="#f97316"/>
+          <!-- Jembatan & Gedung Hijau -->
+          <rect x="200" y="210" width="46" height="90" rx="6" fill="#0ea5e9"/>
+          <rect x="255" y="230" width="38" height="70" rx="6" fill="#38bdf8"/>
+          <rect x="305" y="200" width="52" height="100" rx="6" fill="#14b8a6"/>
+          <!-- Turbin Angin -->
+          <g stroke="#fff" stroke-width="5" stroke-linecap="round">
+            <line x1="450" y1="270" x2="450" y2="170"/>
+            <line x1="450" y1="170" x2="420" y2="145"/>
+            <line x1="450" y1="170" x2="485" y2="150"/>
+            <line x1="450" y1="170" x2="450" y2="210"/>
+          </g>
+          <circle cx="450" cy="170" r="6" fill="#f97316"/>
+          <!-- Panel Surya -->
+          <polygon points="495,305 555,285 570,320 510,340" fill="#1e3a8a" stroke="#93c5fd" stroke-width="2"/>
+          <!-- Pohon -->
+          <g>
+            <rect x="65" y="285" width="10" height="35" fill="#78350f"/>
+            <circle cx="70" cy="272" r="24" fill="#22c55e"/>
+            <rect x="390" y="295" width="10" height="30" fill="#78350f"/>
+            <circle cx="395" cy="282" r="20" fill="#4ade80"/>
+          </g>
+          <!-- Banner Bawah -->
+          <rect x="24" y="366" width="552" height="52" rx="14" fill="rgba(255,255,255,0.92)"/>
+          <text x="300" y="398" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="18" fill="#15803d">
+            Sejarah • Lingkungan • Adaptasi • Mitigasi • SDGs
+          </text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. MENU PETUNJUK PENGGUNAAN -->
+  <section id="petunjuk" class="section">
+    <div class="card">
+      <h2>📖 Petunjuk Penggunaan Media</h2>
+      <p>Ikuti langkah-langkah berikut agar pengalaman belajar menjadi seru dan nilai kamu tercatat dengan baik:</p>
+      <div class="grid-2" style="margin-top:14px;">
+        <div class="info-box green">
+          <h3>1. Memulai & Navigasi</h3>
+          <ul class="clean">
+            <li>Isi <strong>Nama Lengkap</strong> dan <strong>Kelas</strong> di halaman Pembuka, lalu klik <strong>MULAI BELAJAR</strong>.</li>
+            <li>Gunakan tombol menu di bagian atas untuk berpindah antar bagian kapan saja.</li>
+            <li>Klik tombol <strong>Musik</strong> di kanan atas untuk menyalakan/mematikan instrumen latar ringan.</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>2. Mempelajari Materi & Video</h3>
+          <ul class="clean">
+            <li>Baca seluruh sub-materi dari A (Orde Lama) hingga F (SDGs).</li>
+            <li>Tonton video pembelajaran pada menu <strong>Video</strong>. Jika koneksi lambat, gunakan ringkasan visual yang tersedia.</li>
+          </ul>
+        </div>
+        <div class="info-box orange">
+          <h3>3. Aktivitas Interaktif</h3>
+          <ul class="clean">
+            <li>Kerjakan 5 aktivitas seru: <em>Jelajah Sejarah, Analisis Kasus Iklim, Simulasi Siaga Bencana, Tantangan SDGs,</em> dan <em>Misi Berkelanjutan</em>.</li>
+            <li>Setiap pilihan akan menampilkan umpan balik langsung untuk melatih berpikirmu.</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>4. Evaluasi & Rekap Nilai</h3>
+          <ul class="clean">
+            <li>Terdiri dari <strong>20 soal</strong>: 10 Pilihan Ganda, 5 Benar/Salah, dan 5 Studi Kasus.</li>
+            <li>Soal tampil satu per satu dan <strong>tidak dapat diubah setelah dikirim</strong>.</li>
+            <li>Nilai akhir berskala 0–100 dan otomatis tersimpan ke perangkat & Google Spreadsheet guru.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MENU TUJUAN PEMBELAJARAN -->
+  <section id="tujuan" class="section">
+    <div class="card">
+      <h2>🎯 Capaian & Tujuan Pembelajaran</h2>
+      <div class="info-box green" style="margin-bottom:18px;">
+        <strong>Capaian Pembelajaran:</strong> Peserta didik mampu memprediksi dampak perubahan iklim terhadap kehidupan ekonomi, sosial, dan budaya masyarakat serta merefleksikan pola adaptasi terhadap perubahan iklim dan upaya mitigasi bencana untuk menunjang SDGs dalam konteks lokal, regional, dan global.
+      </div>
+      <div class="grid-3">
+        <div class="info-box"><strong>1. Orde Lama</strong><p>Mengidentifikasi karakteristik pembangunan pada masa Orde Lama.</p></div>
+        <div class="info-box"><strong>2. Orde Baru</strong><p>Menjelaskan kebijakan pembangunan pada masa Orde Baru (Pelita & Revolusi Hijau).</p></div>
+        <div class="info-box"><strong>3. Perbandingan</strong><p>Membandingkan keberhasilan dan permasalahan pembangunan kedua masa tersebut.</p></div>
+        <div class="info-box orange"><strong>4. Pembangunan & Iklim</strong><p>Menganalisis hubungan aktivitas pembangunan dengan kondisi lingkungan.</p></div>
+        <div class="info-box orange"><strong>5. Prediksi Dampak</strong><p>Memprediksi dampak perubahan iklim terhadap ekonomi, sosial, dan budaya.</p></div>
+        <div class="info-box green"><strong>6. Adaptasi & Mitigasi</strong><p>Menjelaskan contoh adaptasi dan mitigasi bencana serta mengaitkannya dengan SDGs.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MENU MATERI PEMBELAJARAN -->
+  <section id="materi" class="section">
+    <div class="card">
+      <h2>📚 Materi Pembelajaran</h2>
+      <div class="subtabs">
+        <button class="subtab-btn active" onclick="showSubpanel('mat', 'matA', this)">A. Orde Lama</button>
+        <button class="subtab-btn" onclick="showSubpanel('mat', 'matB', this)">B. Orde Baru</button>
+        <button class="subtab-btn" onclick="showSubpanel('mat', 'matC', this)">C. Perbandingan</button>
+        <button class="subtab-btn" onclick="showSubpanel('mat', 'matD', this)">D. Perubahan Iklim</button>
+        <button class="subtab-btn" onclick="showSubpanel('mat', 'matE', this)">E. Adaptasi & Mitigasi</button>
+        <button class="subtab-btn" onclick="showSubpanel('mat', 'matF', this)">F. SDGs</button>
+      </div>
+
+      <div id="matA" class="subpanel active" data-group="mat">
+        <h3>A. Pembangunan Indonesia Masa Orde Lama (1945–1966)</h3>
+        <p>Setelah merdeka tahun 1945, Indonesia di bawah Presiden Soekarno menghadapi tantangan berat: mempertahankan kemerdekaan, membangun persatuan nasional, serta menata ekonomi dari nol pasca-kolonialisme.</p>
+        <div class="grid-2">
+          <div class="info-box">
+            <strong>Kebijakan & Keberhasilan</strong>
+            <ul class="clean">
+              <li><strong>Politik & Identitas:</strong> Menggalakkan persatuan bangsa, Konferensi Asia Afrika (1955), dan pembangunan monumen nasional/simbol kebangsaan (Monas, GBK, Hotel Indonesia, Jembatan Semanggi).</li>
+              <li><strong>Ekonomi:</strong> Program Benteng, Gerakan Ekonomi Banteng, nasionalisasi perusahaan asing, dan konsep Ekonomi Terpimpin.</li>
+              <li><strong>Sosial & Infrastruktur:</strong> Pemberantasan buta huruf, perluasan sekolah dasar, pembangunan jalan dan sarana publik di ibu kota.</li>
+            </ul>
+          </div>
+          <div class="info-box orange">
+            <strong>Tantangan & Permasalahan</strong>
+            <ul class="clean">
+              <li>Hiperinflasi tinggi akibat defisit anggaran dan pencetakan uang berlebih.</li>
+              <li>Stabilitas politik dan keamanan belum mapan (berbagai pergolakan daerah dan pergantian kabinet).</li>
+              <li>Minimnya modal dan infrastruktur dasar di luar Pulau Jawa.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="matB" class="subpanel" data-group="mat">
+        <h3>B. Pembangunan Indonesia Masa Orde Baru (1966–1998)</h3>
+        <p>Pemerintahan Presiden Soeharto memfokuskan diri pada stabilitas politik dan pertumbuhan ekonomi terencana melalui program <strong>Trilogi Pembangunan</strong> dan <strong>Rencana Pembangunan Lima Tahun (Pelita)</strong>.</p>
+        <div class="grid-2">
+          <div class="info-box green">
+            <strong>Program & Keberhasilan</strong>
+            <ul class="clean">
+              <li><strong>Pelita I–VI:</strong> Dimulai tahun 1969 dengan prioritas pertanian, kemudian bertahap ke industri dan jasa.</li>
+              <li><strong>Revolusi Hijau:</strong> Penggunaan bibit unggul, pupuk kimia, irigasi, dan pestisida hingga Indonesia mencapai <em>swasembada beras</em> (1984).</li>
+              <li><strong>Infrastruktur & Sosial:</strong> Pembangunan jalan tol, bendungan, sekolah SD Inpres, Puskesmas, dan program KB.</li>
+            </ul>
+          </div>
+          <div class="info-box orange">
+            <strong>Dampak Negatif & Isu Lingkungan</strong>
+            <ul class="clean">
+              <li>Eksploitasi besar-besaran hutan, tambang, dan minyak bumi untuk pendapatan negara.</li>
+              <li>Alih fungsi lahan hutan menyebabkan berkurangnya daerah resapan air dan keanekaragaman hayati.</li>
+              <li>Ketergantungan pada pupuk/pestisida kimia menurunkan kualitas tanah, serta ketimpangan pembangunan Jawa dan luar Jawa.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="matC" class="subpanel" data-group="mat">
+        <h3>C. Perbandingan Pembangunan Orde Lama dan Orde Baru</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Aspek</th><th>Orde Lama (1945–1966)</th><th>Orde Baru (1966–1998)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Fokus Utama</strong></td><td>Kedaulatan, persatuan nasional, & pembangunan karakter bangsa</td><td>Stabilitas politik, pertumbuhan ekonomi, & swasembada pangan</td></tr>
+              <tr><td><strong>Strategi Ekonomi</strong></td><td>Nasionalisasi, Program Benteng, Ekonomi Terpimpin</td><td>Pelita I–VI, investasi asing, Revolusi Hijau</td></tr>
+              <tr><td><strong>Infrastruktur</strong></td><td>Simbol kebangsaan (Monas, GBK, Jembatan Semanggi)</td><td>SD Inpres, Puskesmas, bendungan, jalan tol, bandara</td></tr>
+              <tr><td><strong>Permasalahan</strong></td><td>Hiperinflasi, ketidakstabilan politik, keterbatasan modal</td><td>Utang luar negeri, KKN, ketimpangan daerah, degradasi lingkungan</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="matD" class="subpanel" data-group="mat">
+        <h3>D. Pembangunan dan Perubahan Iklim</h3>
+        <p><strong>Perubahan iklim</strong> adalah perubahan jangka panjang pada suhu dan pola cuaca Bumi. Perubahan iklim bukan disebabkan oleh satu masa pemerintahan saja, melainkan akumulasi panjang dari aktivitas manusia global sejak Revolusi Industri: pembakaran bahan bakar fosil, perubahan tata guna lahan, deforestasi, dan peningkatan emisi gas rumah kaca (CO₂, metana).</p>
+        <div class="grid-3">
+          <div class="info-box"><strong>Pertanian & Pangan</strong><p>Pergeseran musim hujan/kemarau memicu gagal panen dan kekeringan di sentra padi.</p></div>
+          <div class="info-box"><strong>Perikanan & Pesisir</strong><p>Gelombang tinggi mengganggu nelayan melaut; kenaikan air laut memicu banjir rob di pesisir utara Jawa.</p></div>
+          <div class="info-box orange"><strong>Sosial, Kesehatan & Pendidikan</strong><p>Bencana banjir/karhutla mengganggu sekolah, memicu penyakit ISPA/DBD, dan menurunkan pendapatan pedagang.</p></div>
+        </div>
+      </div>
+
+      <div id="matE" class="subpanel" data-group="mat">
+        <h3>E. Adaptasi dan Mitigasi Perubahan Iklim</h3>
+        <div class="grid-2">
+          <div class="info-box green">
+            <strong>Adaptasi (Menyesuaikan Diri)</strong>
+            <ul class="clean">
+              <li>Pertanian: Menggunakan varietas padi tahan kering dan mengubah jadwal tanam.</li>
+              <li>Perikanan: Memanfaatkan prakiraan cuaca BMKG dan membudidayakan mangrove.</li>
+              <li>Permukiman: Meninggikan rumah di daerah rawan rob dan membuat lubang biopori.</li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <strong>Mitigasi (Mengurangi Risiko & Emisi)</strong>
+            <ul class="clean">
+              <li>Menghemat listrik dan beralih ke energi terbarukan (panel surya).</li>
+              <li>Mengurangi sampah plastik, melakukan daur ulang, dan menanam pohon.</li>
+              <li>Banjir & longsor: Tidak membuang sampah ke sungai, reboisasi lereng curam, sistem peringatan dini.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="matF" class="subpanel" data-group="mat">
+        <h3>F. Pembangunan Berkelanjutan dan SDGs</h3>
+        <p><strong>SDGs (Sustainable Development Goals)</strong> adalah 17 tujuan global PBB untuk mewujudkan kesejahteraan manusia sekaligus menjaga kelestarian Bumi hingga tahun 2030.</p>
+        <div class="grid-4" style="margin-top:12px;">
+          <div class="sdg-card sdg-2"><strong>SDG 2: Tanpa Kelaparan</strong><p>Pertanian berkelanjutan agar semua orang cukup pangan.</p></div>
+          <div class="sdg-card sdg-6"><strong>SDG 6: Air Bersih & Sanitasi</strong><p>Akses air minum aman dan sanitasi layak.</p></div>
+          <div class="sdg-card sdg-7"><strong>SDG 7: Energi Bersih</strong><p>Energi terbarukan yang terjangkau dan ramah lingkungan.</p></div>
+          <div class="sdg-card sdg-11"><strong>SDG 11: Kota Berkelanjutan</strong><p>Kota yang aman, tangguh bencana, dan hijau.</p></div>
+          <div class="sdg-card sdg-12"><strong>SDG 12: Konsumsi Bertanggung Jawab</strong><p>Mengurangi limbah dan memakai sumber daya secara hemat.</p></div>
+          <div class="sdg-card sdg-13"><strong>SDG 13: Penanganan Perubahan Iklim</strong><p>Aksi cepat mengurangi emisi dan adaptasi iklim.</p></div>
+          <div class="sdg-card sdg-15"><strong>SDG 15: Ekosistem Daratan</strong><p>Melindungi hutan, tanah, dan keanekaragaman hayati.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. MENU VIDEO PEMBELAJARAN -->
+  <section id="video" class="section">
+    <div class="card">
+      <h2>🎬 Video Pembelajaran</h2>
+      <p>Tonton video berikut untuk memperdalam pemahamanmu. Jika video tidak termuat karena jaringan sekolah, gunakan tombol alternatif materi di bawahnya.</p>
+      <div class="video-grid">
+        <div class="info-box">
+          <strong>1. Pembangunan Masa Orde Lama & Orde Baru</strong>
+          <div class="video-frame">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video Sejarah Pembangunan" allowfullscreen></iframe>
+          </div>
+          <small style="color:var(--muted);">*Ganti ID video YouTube di kode sesuai referensi guru.</small>
+        </div>
+        <div class="info-box green">
+          <strong>2. Perubahan Iklim, Adaptasi, & SDGs di Indonesia</strong>
+          <div class="video-frame">
+            <iframe src="https://www.youtube.com/embed/EtW2rrLHs08" title="Video Perubahan Iklim" allowfullscreen></iframe>
+          </div>
+          <small style="color:var(--muted);">Alternatif: Klik tab <strong>Materi</strong> bagian D–F untuk infografis lengkap.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. MENU AKTIVITAS INTERAKTIF -->
+  <section id="aktivitas" class="section">
+    <div class="card">
+      <h2>🎮 Aktivitas Interaktif</h2>
+      <div class="subtabs">
+        <button class="subtab-btn active" onclick="showSubpanel('act', 'actA', this)">A. Jelajah Sejarah</button>
+        <button class="subtab-btn" onclick="showSubpanel('act', 'actB', this)">B. Analisis Kasus Iklim</button>
+        <button class="subtab-btn" onclick="showSubpanel('act', 'actC', this)">C. Simulasi Siaga Bencana</button>
+        <button class="subtab-btn" onclick="showSubpanel('act', 'actD', this)">D. Tantangan SDGs</button>
+        <button class="subtab-btn" onclick="showSubpanel('act', 'actE', this)">E. Misi Berkelanjutan</button>
+      </div>
+
+      <!-- A. Jelajah Sejarah -->
+      <div id="actA" class="subpanel active" data-group="act">
+        <h3>A. Jelajah Sejarah: Cocokkan Kebijakan</h3>
+        <div class="match-item"><span>1. Program Pelita I–VI & Swasembada Beras</span>
+          <select id="hs1"><option value="">Pilih masa...</option><option value="OL">Orde Lama</option><option value="OB">Orde Baru</option></select></div>
+        <div class="match-item"><span>2. Konferensi Asia Afrika & Pembangunan Monas</span>
+          <select id="hs2"><option value="">Pilih masa...</option><option value="OL">Orde Lama</option><option value="OB">Orde Baru</option></select></div>
+        <div class="match-item"><span>3. SD Inpres & Puskesmas di seluruh Indonesia</span>
+          <select id="hs3"><option value="">Pilih masa...</option><option value="OL">Orde Lama</option><option value="OB">Orde Baru</option></select></div>
+        <div class="match-item"><span>4. Program Benteng & Nasionalisasi Perusahaan Asing</span>
+          <select id="hs4"><option value="">Pilih masa...</option><option value="OL">Orde Lama</option><option value="OB">Orde Baru</option></select></div>
+        <button class="btn btn-green" onclick="cekSejarah()">Cek Jawaban</button>
+        <div id="resSejarah" class="feedback-box"></div>
+      </div>
+
+      <!-- B. Analisis Kasus -->
+      <div id="actB" class="subpanel" data-group="act">
+        <h3>B. Analisis Dampak Perubahan Iklim</h3>
+        <div class="grid-2">
+          <div class="info-box"><strong>Kasus 1: Petani Gagal Panen</strong><p>Kekeringan panjang membuat sawah retak. Prediksi dampak ekonomi, sosial, dan budayamu:</p><textarea rows="2" placeholder="Tulis analisis singkat..."></textarea></div>
+          <div class="info-box"><strong>Kasus 2: Nelayan & Cuaca Ekstrem</strong><p>Gelombang tinggi membuat nelayan tidak melaut selama seminggu.</p><textarea rows="2" placeholder="Tulis analisis singkat..."></textarea></div>
+          <div class="info-box orange"><strong>Kasus 3: Banjir Rob Pesisir</strong><p>Air laut menggenangi rumah dan sekolah di pesisir.</p><textarea rows="2" placeholder="Tulis analisis singkat..."></textarea></div>
+          <div class="info-box orange"><strong>Kasus 4: Pedagang Terdampak Banjir</strong><p>Pasar terendam banjir sehingga barang dagangan rusak.</p><textarea rows="2" placeholder="Tulis analisis singkat..."></textarea></div>
+        </div>
+        <button class="btn btn-blue" style="margin-top:12px;" onclick="alert('Bagus sekali! Analisismu sudah dicatat secara mandiri. Diskusikan bersama guru dan teman sekelas!')">Simpan Analisis</button>
+      </div>
+
+      <!-- C. Simulasi Siaga Bencana -->
+      <div id="actC" class="subpanel" data-group="act">
+        <h3>C. Simulasi Siaga Bencana: Pilih Keputusan Tepat</h3>
+        <p><strong>Situasi:</strong> Hujan deras turun 5 jam berturut-turut di daerah tempat tinggalmu dan air sungai mulai meluap mendekati rumah. Apa tindakan pertamamu?</p>
+        <button class="option-btn" onclick="cekSimulasi(false, 'Berbahaya! Air banjir bisa mengandung arus deras dan aliran listrik.')">A. Tetap bermain di dekat sungai untuk melihat air naik.</button>
+        <button class="option-btn" onclick="cekSimulasi(true, 'Tepat sekali! Mengamankan listrik, dokumen penting, dan bersiap evakuasi adalah langkah mitigasi utama.')">B. Mematikan aliran listrik, mengamankan dokumen penting, dan bersiap evakuasi ke tempat tinggi.</button>
+        <button class="option-btn" onclick="cekSimulasi(false, 'Kurang tepat. Sampah yang dibuang ke sungai justru memperparah penyumbatan.')">C. Membuang sampah ke sungai agar rumah tidak kotor.</button>
+        <div id="resSimulasi" class="feedback-box"></div>
+      </div>
+
+      <!-- D. Tantangan SDGs -->
+      <div id="actD" class="subpanel" data-group="act">
+        <h3>D. Tantangan SDGs: Pasangkan Masalah dengan Tujuan</h3>
+        <div class="match-item"><span>1. Banyak limbah plastik mencemari sekolah</span>
+          <select id="sdg1"><option value="">Pilih SDG...</option><option value="12">SDG 12</option><option value="2">SDG 2</option><option value="7">SDG 7</option></select></div>
+        <div class="match-item"><span>2. Ketergantungan listrik dari batu bara</span>
+          <select id="sdg2"><option value="">Pilih SDG...</option><option value="7">SDG 7</option><option value="15">SDG 15</option><option value="6">SDG 6</option></select></div>
+        <div class="match-item"><span>3. Deforestasi hutan akibat pembukaan lahan</span>
+          <select id="sdg3"><option value="">Pilih SDG...</option><option value="15">SDG 15</option><option value="11">SDG 11</option><option value="2">SDG 2</option></select></div>
+        <button class="btn btn-green" onclick="cekSDGs()">Cek Jawaban SDGs</button>
+        <div id="resSDGs" class="feedback-box"></div>
+      </div>
+
+      <!-- E. Misi Berkelanjutan -->
+      <div id="actE" class="subpanel" data-group="act">
+        <h3>E. Misi Pembangunan Berkelanjutan</h3>
+        <p>Rancang <strong>satu solusi sederhana</strong> untuk menghadapi perubahan iklim di sekolah atau rumahmu:</p>
+        <label>Judul Misi:</label>
+        <input type="text" id="misiJudul" placeholder="Contoh: Gerakan Tumbler & Kompos Kelas VIII-A" />
+        <label style="margin-top:10px;">Langkah Aksi Nyata:</label>
+        <textarea id="misiLangkah" rows="3" placeholder="Tuliskan alat, siapa yang terlibat, dan manfaatnya bagi lingkungan..."></textarea>
+        <button class="btn btn-primary" style="margin-top:12px;" onclick="alert('Keren! Misi berkelanjutanmu siap dipresentasikan di kelas!')">Kirim Rancangan Misi</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. MENU EVALUASI & KUIS (20 SOAL) -->
+  <section id="evaluasi" class="section">
+    <div class="card">
+      <h2>📝 Evaluasi & Kuis (20 Soal)</h2>
+      <div id="quizIntro">
+        <p>Evaluasi terdiri dari <strong>10 Pilihan Ganda</strong>, <strong>5 Benar/Salah</strong>, dan <strong>5 Studi Kasus</strong>. Pastikan nama dan kelas sudah terisi di halaman Pembuka.</p>
+        <button class="btn btn-primary" onclick="startQuiz()">Mulai Evaluasi Sekarang</button>
+      </div>
+
+      <div id="quizBox" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <span class="badge" id="qType">Pilihan Ganda</span>
+          <span style="font-weight:700;" id="qCounter">Soal 1 / 20</span>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar" id="qProgress"></div></div>
+        <h3 id="qText" style="margin-top:14px;color:var(--text);"></h3>
+        <div id="qOptions" style="margin-top:12px;"></div>
+        <div id="qFeedback" class="feedback-box"></div>
+        <button class="btn btn-blue" id="btnNextQ" style="margin-top:12px;display:none;" onclick="nextQuestion()">Soal Berikutnya ➡️</button>
+      </div>
+
+      <div id="quizResult" style="display:none;text-align:center;">
+        <h2>🎉 Evaluasi Selesai!</h2>
+        <p id="resStudent" style="font-weight:600;"></p>
+        <div style="font-size:3rem;font-weight:800;color:var(--green-dark);margin:8px 0;" id="resScore">0</div>
+        <div class="badge" id="resKategori" style="font-size:1rem;padding:8px 18px;"></div>
+        <div class="grid-3" style="margin:18px 0;">
+          <div class="stat-card"><div class="stat-val" id="resPG">0</div><div class="stat-label">PG (maks 50)</div></div>
+          <div class="stat-card"><div class="stat-val" id="resBS">0</div><div class="stat-label">B/S (maks 25)</div></div>
+          <div class="stat-card"><div class="stat-val" id="resSK">0</div><div class="stat-label">Kasus (maks 25)</div></div>
+        </div>
+        <p id="saveStatus" style="font-weight:600;color:var(--blue-dark);"></p>
+        <button class="btn btn-outline" onclick="startQuiz()">Ulangi Kuis</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. MENU REFLEKSI -->
+  <section id="refleksi" class="section">
+    <div class="card">
+      <h2>💡 Refleksi Diri</h2>
+      <p>Jawablah pertanyaan berikut secara jujur untuk merefleksikan pembelajaranmu hari ini:</p>
+      <div style="display:grid;gap:12px;margin-top:12px;">
+        <div><label>1. Apa pelajaran penting dari pembangunan Indonesia masa Orde Lama dan Orde Baru?</label><textarea id="ref1" rows="2"></textarea></div>
+        <div><label>2. Bagaimana perubahan iklim memengaruhi kehidupan ekonomi, sosial, dan budaya masyarakat?</label><textarea id="ref2" rows="2"></textarea></div>
+        <div><label>3. Apa tindakan adaptasi yang dapat kamu lakukan di lingkungan tempat tinggalmu?</label><textarea id="ref3" rows="2"></textarea></div>
+        <div><label>4. Bagaimana cara melakukan mitigasi bencana sederhana?</label><textarea id="ref4" rows="2"></textarea></div>
+        <div><label>5. Apa kontribusi nyatamu untuk mendukung SDGs?</label><textarea id="ref5" rows="2"></textarea></div>
+        <button class="btn btn-green" onclick="simpanRefleksi()">Simpan Refleksi</button>
+      </div>
+      <div id="resRefleksi" class="feedback-box"></div>
+    </div>
+  </section>
+
+  <!-- 9. MENU REKAP NILAI GURU -->
+  <section id="guru" class="section">
+    <div class="card">
+      <h2>👩‍🏫 Dashboard Rekap Nilai Guru</h2>
+      <p style="color:var(--muted);">Menampilkan data hasil evaluasi yang tersimpan di browser ini (dan otomatis terkirim ke Google Spreadsheet jika URL Web App sudah dikonfigurasi).</p>
+      <div class="grid-4" style="margin:14px 0;">
+        <div class="stat-card"><div class="stat-val" id="gTotal">0</div><div class="stat-label">Total Peserta</div></div>
+        <div class="stat-card"><div class="stat-val" id="gAvg">0</div><div class="stat-label">Rata-rata Kelas</div></div>
+        <div class="stat-card"><div class="stat-val" id="gMaxMin">0 / 0</div><div class="stat-label">Tertinggi / Terendah</div></div>
+        <div class="stat-card"><div class="stat-val" id="gTuntas">0%</div><div class="stat-label">Ketuntasan (≥70)</div></div>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+        <button class="btn btn-green btn-sm" onclick="downloadCSV()">📥 Unduh Rekap CSV</button>
+        <button class="btn btn-outline btn-sm" onclick="renderTeacherDashboard()">🔄 Muat Ulang</button>
+        <button class="btn btn-outline btn-sm" style="border-color:var(--danger);color:var(--danger);" onclick="clearLocalData()">🗑️ Hapus Data Lokal</button>
+      </div>
+
+      <canvas id="scoreChart" width="900" height="240"></canvas>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th><th>Nama</th><th>Kelas</th><th>PG</th><th>B/S</th><th>Kasus</th><th>Nilai Akhir</th><th>Kategori</th><th>Waktu</th>
+            </tr>
+          </thead>
+          <tbody id="teacherTableBody">
+            <tr><td colspan="9" style="text-align:center;">Belum ada data evaluasi.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // =========================================================================
+  // KONFIGURASI GOOGLE APPS SCRIPT (GANTI DENGAN URL WEB APP ANDA)
+  // =========================================================================
+  const APPS_SCRIPT_URL = ""; // Contoh: "https://script.google.com/macros/s/AKfycb.../exec"
+
+  // State Peserta
+  let student = { nama: "", kelas: "" };
+
+  // Audio latar sederhana (Web Audio API lembut)
+  let audioCtx = null, isPlaying = false, musicTimer = null;
+  function toggleAudio() {
+    const btn = document.getElementById("btnAudio");
+    if (!isPlaying) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const notes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63];
+      let idx = 0;
+      musicTimer = setInterval(() => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = notes[idx % notes.length];
+        gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.8);
+        idx++;
+      }, 900);
+      isPlaying = true;
+      btn.textContent = "🔊 Musik: ON";
+    } else {
+      clearInterval(musicTimer);
+      if (audioCtx) audioCtx.close();
+      isPlaying = false;
+      btn.textContent = "🔊 Musik: OFF";
+    }
+  }
+
+  // Navigasi
+  function showSection(id, btn) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    if (id === "guru") renderTeacherDashboard();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function showSubpanel(group, id, btn) {
+    document.querySelectorAll(`.subpanel[data-group="${group}"]`).forEach(p => p.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    btn.parentElement.querySelectorAll(".subtab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  }
+
+  function mulaiBelajar() {
+    const nama = document.getElementById("inputNama").value.trim();
+    const kelas = document.getElementById("inputKelas").value;
+    if (!nama || !kelas) {
+      alert("Mohon isi Nama Lengkap dan pilih Kelas terlebih dahulu!");
+      return;
+    }
+    student = { nama, kelas };
+    document.getElementById("badgeNama").textContent = "Peserta: " + nama;
+    document.getElementById("badgeKelas").textContent = "Kelas: " + kelas;
+    const targetBtn = document.querySelectorAll(".nav-btn")[1];
+    showSection("petunjuk", targetBtn);
+  }
+
+  // Aktivitas Interaktif
+  function showFeedback(elId, ok, msg) {
+    const box = document.getElementById(elId);
+    box.className = "feedback-box show " + (ok ? "info-box green" : "info-box orange");
+    box.innerHTML = msg;
+  }
+
+  function cekSejarah() {
+    const ans = [document.getElementById("hs1").value, document.getElementById("hs2").value, document.getElementById("hs3").value, document.getElementById("hs4").value];
+    const key = ["OB", "OL", "OB", "OL"];
+    let benar = ans.filter((a, i) => a === key[i]).length;
+    showFeedback("resSejarah", benar === 4, `Kamu benar <strong>${benar} dari 4</strong>! Pelita & SD Inpres = Orde Baru; KAA, Monas & Program Benteng = Orde Lama.`);
+  }
+
+  function cekSimulasi(ok, msg) {
+    showFeedback("resSimulasi", ok, msg);
+  }
+
+  function cekSDGs() {
+    const a = document.getElementById("sdg1").value, b = document.getElementById("sdg2").value, c = document.getElementById("sdg3").value;
+    let benar = (a === "12") + (b === "7") + (c === "15");
+    showFeedback("resSDGs", benar === 3, `Kamu benar <strong>${benar} dari 3</strong>! Limbah plastik → SDG 12, Energi terbarukan → SDG 7, Hutan → SDG 15.`);
+  }
+
+  function simpanRefleksi() {
+    const vals = [1,2,3,4,5].map(i => document.getElementById("ref"+i).value.trim());
+    if (vals.some(v => !v)) {
+      showFeedback("resRefleksi", false, "Mohon lengkapi kelima jawaban refleksi terlebih dahulu.");
+      return;
+    }
+    localStorage.setItem("ips_refleksi_" + (student.nama || "siswa"), JSON.stringify({ ...student, vals, waktu: new Date().toLocaleString("id-ID") }));
+    showFeedback("resRefleksi", true, "Refleksi berhasil disimpan! Terima kasih sudah berpikir kritis dan peduli lingkungan.");
+  }
+
+  // =========================================================================
+  // BANK SOAL EVALUASI (20 SOAL: 10 PG, 5 B/S, 5 STUDI KASUS)
+  // =========================================================================
+  const quizQuestions = [
+    // 10 Pilihan Ganda (masing-masing 5 poin = 50)
+    { type: "Pilihan Ganda", pts: 5, cat: "PG", q: "Fokus utama pembangunan pada masa Orde Lama (1945–1966) adalah...", opts: ["Swasembada beras nasional", "Mempertahankan kedaulatan & membangun identitas bangsa", "Privatisasi seluruh BUMN", "Pembangunan jalan tol antarprovinsi"], ans: 1, exp: "Masa Orde Lama menekankan persatuan nasional, kedaulatan, dan pembangunan simbol kebangsaan." },
+    { type: "Pilihan Ganda", pts: 5, cat: "PG", q: "Program pembangunan lima tahun yang dimulai tahun 1969 pada masa Orde Baru disebut...", opts: ["Program Benteng", "Ekonomi Terpimpin", "Pelita", "Revolusi Industri"], ans: 2, exp: "Pelita (Pembangunan Lima Tahun) menjadi panduan pembangunan bertahap pada masa Orde Baru." },
+    { type: "Pilihan Ganda", pts: 5, cat: "PG", q: "Keberhasilan Indonesia mencapai swasembada beras tahun 1984 sangat didukung oleh program...", opts: ["Revolusi Hijau", "Nasionalisasi", "Sanering", "Konferensi Asia Afrika"], ans: 0, exp: "Revolusi Hijau menerapkan bibit unggul, pupuk, irigasi, dan intensifikasi pertanian." },
+    { type: "Pilihan Ganda", pts: 5, cat: "PG", q: "Salah satu permasalahan ekonomi terbesar menjelang berakhirnya Orde Lama adalah...", opts: ["Kelebihan cadangan devisa", "Hiperinflasi yang sangat tinggi", "Surplus beras berlebih", "Terlalu banyak jalan tol"], ans: 1, exp: "Defisit anggaran dan pencetakan uang berlebih memicu hiperinflasi pada akhir masa Orde Lama." },
+    { type: "Pilihan Ganda", pts: 5, cat: "PG", q: "Eksploitasi hutan dan tambang secara berlebihan pada masa pembangunan dapat berdampak pada...", opts: ["Meningkatnya keanekaragaman hayati", "Menurunnya kualitas lingkungan & resapan air", "Berkurangnya suhu bumi", "Hilangnya kebutuhan air bersih"], ans: 1, exp: "Alih fungsi lahan hutan menghilangkan daerah resapan air dan mengganggu ekosistem." },
+    { type: "Pilihan Ganda", pts: 5, cat: "PG", q: "Perubahan iklim global terutama dipercepat oleh peningkatan...", opts: ["Gas oksigen di udara", "Emisi gas rumah kaca seperti CO₂", "Jumlah pohon mangrove", "Penggunaan sepeda kayuh"], ans: 1, exp: "Pembakaran fosil dan deforestasi meningkatkan gas rumah kaca yang memerangkap panas." },
+    { type: "Pilihan Ganda", pts: 5, cat: "PG", q: "Contoh tindakan adaptasi petani terhadap kekeringan akibat perubahan iklim adalah...", opts: ["Membakar jerami di sawah", "Menggunakan varietas padi tahan kering", "Menebang pohon di tepi sungai", "Membuang pupuk kimia ke saluran irigasi"], ans: 1, exp: "Adaptasi adalah menyesuaikan cara hidup/kerja agar tetap bertahan dari dampak iklim." },
+    { type: "Pilihan Ganda", pts: 5, cat: "PG", q: "Menanam pohon dan beralih ke energi surya termasuk contoh upaya...", opts: ["Eksploitasi", "Mitigasi perubahan iklim", "Urbanisasi", "Deforestasi"], ans: 1, exp: "Mitigasi bertujuan mengurangi emisi gas rumah kaca dan menekan laju perubahan iklim." },
+    { type: "Pilihan Ganda", pts: 5, cat: "PG", q: "Tujuan SDGs yang berfokus langsung pada penanganan perubahan iklim adalah...", opts: ["SDG 2", "SDG 6", "SDG 13", "SDG 15"], ans: 2, exp: "SDG 13 adalah Penanganan Perubahan Iklim (Climate Action)." },
+    { type: "Pilihan Ganda", pts: 5, cat: "PG", q: "Mengurangi penggunaan plastik sekali pakai di sekolah mendukung pencapaian...", opts: ["SDG 12 (Konsumsi & Produksi Bertanggung Jawab)", "SDG 7 (Energi Bersih)", "SDG 2 (Tanpa Kelaparan)", "SDG 1 (Tanpa Kemiskinan)"], ans: 0, exp: "SDG 12 mendorong pengurangan limbah dan pola konsumsi berkelanjutan." },
+
+    // 5 Benar/Salah (masing-masing 5 poin = 25)
+    { type: "Benar / Salah", pts: 5, cat: "BS", q: "Pembangunan Monas dan Gelora Bung Karno dilaksanakan pada masa Orde Lama.", opts: ["Benar", "Salah"], ans: 0, exp: "Benar, keduanya adalah proyek kebanggaan nasional masa Presiden Soekarno." },
+    { type: "Benar / Salah", pts: 5, cat: "BS", q: "Perubahan iklim hanya disebabkan oleh satu periode pemerintahan saja di Indonesia.", opts: ["Benar", "Salah"], ans: 1, exp: "Salah. Perubahan iklim adalah akumulasi global jangka panjang dari berbagai negara dan masa." },
+    { type: "Benar / Salah", pts: 5, cat: "BS", q: "Banjir rob di wilayah pesisir berkaitan dengan kenaikan permukaan air laut.", opts: ["Benar", "Salah"], ans: 0, exp: "Benar, pemanasan global mencairkan es kutub dan memicu kenaikan muka air laut." },
+    { type: "Benar / Salah", pts: 5, cat: "BS", q: "Program SD Inpres dan Puskesmas berkembang pesat pada masa Orde Baru.", opts: ["Benar", "Salah"], ans: 0, exp: "Benar, fasilitas pendidikan dan kesehatan dasar diperluas secara masif melalui Inpres." },
+    { type: "Benar / Salah", pts: 5, cat: "BS", q: "Reboisasi di lereng curam dapat meningkatkan risiko tanah longsor.", opts: ["Benar", "Salah"], ans: 1, exp: "Salah. Reboisasi justru menahan tanah dengan akar pohon sehingga mencegah longsor." },
+
+    // 5 Studi Kasus (masing-masing 5 poin = 25)
+    { type: "Studi Kasus", pts: 5, cat: "SK", q: "Di Desa Sukamaju, hujan ekstrem menyebabkan jembatan penghubung pasar putus. Dampak ekonomi langsung bagi warga adalah...", opts: ["Harga barang turun drastis", "Distribusi hasil tani terhambat & pendapatan turun", "Wisatawan semakin ramai", "Produksi listrik meningkat"], ans: 1, exp: "Akses transportasi yang terputus menghambat penjualan hasil panen masyarakat." },
+    { type: "Studi Kasus", pts: 5, cat: "SK", q: "Masyarakat pesisir menanam 5.000 bibit mangrove di sepanjang pantai. Manfaat utama kegiatan ini adalah...", opts: ["Menambah polusi laut", "Mencegah abrasi & menjadi benteng alami banjir rob", "Mengurangi jumlah ikan", "Mempercepat erosi tanah"], ans: 1, exp: "Hutan mangrove meredam ombak, mencegah abrasi, dan menjaga ekosistem pesisir." },
+    { type: "Studi Kasus", pts: 5, cat: "SK", q: "Sebuah kota mengganti lampu jalan menjadi lampu LED tenaga surya. Upaya ini selaras dengan...", opts: ["SDG 7 & SDG 13", "SDG 2 saja", "Deforestasi kota", "Peningkatan emisi"], ans: 0, exp: "Energi surya mendukung energi bersih (SDG 7) dan pengurangan emisi (SDG 13)." },
+    { type: "Studi Kasus", pts: 5, cat: "SK", q: "Ketika musim kemarau panjang, warga kota membuat lubang biopori dan menampung air hujan saat musim hujan. Ini disebut...", opts: ["Adaptasi & konservasi air (SDG 6)", "Eksploitasi air tanah", "Pencemaran lingkungan", "Urbanisasi"], ans: 0, exp: "Biopori membantu resapan air dan menjaga ketersediaan air bersih." },
+    { type: "Studi Kasus", pts: 5, cat: "SK", q: "Agar pembangunan Indonesia masa depan berkelanjutan, pelajaran utama dari Orde Lama dan Orde Baru adalah...", opts: ["Mengutamakan ekonomi tanpa peduli lingkungan", "Menyeimbangkan kemajuan ekonomi, keadilan sosial, & kelestarian alam", "Menghindari pembangunan infrastruktur", "Mengandalkan eksploitasi hutan selamanya"], ans: 1, exp: "Pembangunan berkelanjutan memadukan pilar ekonomi, sosial, dan lingkungan." }
+  ];
+
+  let qIdx = 0, scorePG = 0, scoreBS = 0, scoreSK = 0, answered = false, startTime = null;
+
+  function startQuiz() {
+    if (!student.nama || !student.kelas) {
+      alert("Isi Nama dan Kelas di halaman Pembuka terlebih dahulu agar nilaimu tercatat!");
+      showSection("pembuka", document.querySelectorAll(".nav-btn")[0]);
+      return;
+    }
+    qIdx = 0; scorePG = 0; scoreBS = 0; scoreSK = 0; answered = false;
+    startTime = new Date();
+    document.getElementById("quizIntro").style.display = "none";
+    document.getElementById("quizResult").style.display = "none";
+    document.getElementById("quizBox").style.display = "block";
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    answered = false;
+    const item = quizQuestions[qIdx];
+    document.getElementById("qType").textContent = item.type;
+    document.getElementById("qCounter").textContent = `Soal ${qIdx + 1} / ${quizQuestions.length}`;
+    document.getElementById("qProgress").style.width = `${((qIdx) / quizQuestions.length) * 100}%`;
+    document.getElementById("qText").textContent = `${qIdx + 1}. ${item.q}`;
+    document.getElementById("qFeedback").className = "feedback-box";
+    document.getElementById("btnNextQ").style.display = "none";
+
+    const optsDiv = document.getElementById("qOptions");
+    optsDiv.innerHTML = "";
+    item.opts.forEach((opt, i) => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.textContent = opt;
+      btn.onclick = () => selectOption(i, btn);
+      optsDiv.appendChild(btn);
+    });
+  }
+
+  function selectOption(chosenIdx, btn) {
+    if (answered) return;
+    answered = true;
+    const item = quizQuestions[qIdx];
+    const allBtns = document.querySelectorAll("#qOptions .option-btn");
+    allBtns.forEach(b => b.disabled = true);
+
+    const ok = chosenIdx === item.ans;
+    if (ok) {
+      btn.classList.add("correct");
+      if (item.cat === "PG") scorePG += item.pts;
+      if (item.cat === "BS") scoreBS += item.pts;
+      if (item.cat === "SK") scoreSK += item.pts;
+    } else {
+      btn.classList.add("wrong");
+      allBtns[item.ans].classList.add("correct");
+    }
+
+    const fb = document.getElementById("qFeedback");
+    fb.className = "feedback-box show " + (ok ? "info-box green" : "info-box orange");
+    fb.innerHTML = `<strong>${ok ? "✅ Benar!" : "❌ Belum Tepat."}</strong> ${item.exp}`;
+    document.getElementById("btnNextQ").style.display = "inline-flex";
+  }
+
+  function nextQuestion() {
+    qIdx++;
+    if (qIdx < quizQuestions.length) {
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  }
+
+  function getKategori(nilai) {
+    if (nilai >= 90) return "Sangat Baik";
+    if (nilai >= 80) return "Baik";
+    if (nilai >= 70) return "Cukup";
+    return "Perlu Belajar Kembali";
+  }
+
+  function finishQuiz() {
+    const total = scorePG + scoreBS + scoreSK;
+    const kategori = getKategori(total);
+    const waktu = new Date().toLocaleString("id-ID");
+
+    document.getElementById("quizBox").style.display = "none";
+    document.getElementById("quizResult").style.display = "block";
+    document.getElementById("resStudent").textContent = `${student.nama} (${student.kelas})`;
+    document.getElementById("resScore").textContent = total;
+    document.getElementById("resKategori").textContent = kategori;
+    document.getElementById("resPG").textContent = scorePG;
+    document.getElementById("resBS").textContent = scoreBS;
+    document.getElementById("resSK").textContent = scoreSK;
+
+    const record = { nama: student.nama, kelas: student.kelas, pg: scorePG, bs: scoreBS, sk: scoreSK, total, kategori, waktu };
+    saveRecord(record);
+  }
+
+  function saveRecord(record) {
+    const list = JSON.parse(localStorage.getItem("ips_nilai_list") || "[]");
+    list.push(record);
+    localStorage.setItem("ips_nilai_list", JSON.stringify(list));
+
+    const status = document.getElementById("saveStatus");
+    if (!APPS_SCRIPT_URL) {
+      status.textContent = "✅ Nilai tersimpan di perangkat lokal (URL Google Apps Script belum dipasang).";
+      return;
+    }
+    status.textContent = "⏳ Mengirim nilai ke Google Spreadsheet...";
+    fetch(APPS_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(record)
+    })
+    .then(() => { status.textContent = "✅ Nilai berhasil dikirim ke Google Spreadsheet!"; })
+    .catch(() => { status.textContent = "⚠️ Gagal mengirim ke Spreadsheet, namun nilai tersimpan di perangkat."; });
+  }
+
+  // Dashboard Guru
+  function renderTeacherDashboard() {
+    const list = JSON.parse(localStorage.getItem("ips_nilai_list") || "[]");
+    const tbody = document.getElementById("teacherTableBody");
+    if (list.length === 0) {
+      document.getElementById("gTotal").textContent = "0";
+      document.getElementById("gAvg").textContent = "0";
+      document.getElementById("gMaxMin").textContent = "0 / 0";
+      document.getElementById("gTuntas").textContent = "0%";
+      tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;">Belum ada data evaluasi.</td></tr>`;
+      drawChart([]);
+      return;
+    }
+
+    const scores = list.map(x => Number(x.total));
+    const avg = (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1);
+    const max = Math.max(...scores), min = Math.min(...scores);
+    const tuntas = Math.round((scores.filter(s => s >= 70).length / scores.length) * 100);
+
+    document.getElementById("gTotal").textContent = list.length;
+    document.getElementById("gAvg").textContent = avg;
+    document.getElementById("gMaxMin").textContent = `${max} / ${min}`;
+    document.getElementById("gTuntas").textContent = `${tuntas}%`;
+
+    tbody.innerHTML = list.map((r, i) => `
+      <tr>
+        <td>${i + 1}</td><td>${r.nama}</td><td>${r.kelas}</td>
+        <td>${r.pg}</td><td>${r.bs}</td><td>${r.sk}</td>
+        <td><strong>${r.total}</strong></td><td>${r.kategori}</td><td>${r.waktu}</td>
+      </tr>`).join("");
+
+    drawChart(list);
+  }
+
+  function drawChart(list) {
+    const canvas = document.getElementById("scoreChart");
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (!list.length) {
+      ctx.fillStyle = "#64748b";
+      ctx.font = "16px Poppins, sans-serif";
+      ctx.fillText("Grafik akan muncul setelah ada peserta yang menyelesaikan evaluasi.", 40, 120);
+      return;
+    }
+    const barW = Math.min(60, (canvas.width - 100) / list.length - 12);
+    list.forEach((r, i) => {
+      const x = 60 + i * (barW + 14);
+      const h = (r.total / 100) * 160;
+      const y = 195 - h;
+      ctx.fillStyle = r.total >= 70 ? "#16a34a" : "#f97316";
+      ctx.fillRect(x, y, barW, h);
+      ctx.fillStyle = "#1e293b";
+      ctx.font = "bold 12px Poppins, sans-serif";
+      ctx.fillText(r.total, x + 6, y - 6);
+      ctx.font = "11px Poppins, sans-serif";
+      ctx.fillText(r.nama.slice(0, 8), x, 215);
+    });
+  }
+
+  function downloadCSV() {
+    const list = JSON.parse(localStorage.getItem("ips_nilai_list") || "[]");
+    if (!list.length) { alert("Belum ada data untuk diunduh."); return; }
+    const header = ["No","Nama","Kelas","PG","Benar/Salah","Studi Kasus","Nilai Akhir","Kategori","Waktu"];
+    const rows = list.map((r, i) => [i+1, `"${r.nama}"`, r.kelas, r.pg, r.bs, r.sk, r.total, `"${r.kategori}"`, `"${r.waktu}"`].join(","));
+    const csv = [header.join(","), ...rows].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "rekap_nilai_ips_kelas_8.csv";
+    a.click();
+  }
+
+  function clearLocalData() {
+    if (confirm("Hapus semua data nilai lokal di browser ini?")) {
+      localStorage.removeItem("ips_nilai_list");
+      renderTeacherDashboard();
+    }
+  }
+</script>
+</body>
+</html>
